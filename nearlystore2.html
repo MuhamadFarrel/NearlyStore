@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NearlyStore — Digital Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #03070e;
+  --bg2:     #060c18;
+  --s1:      #090f1e;
+  --s2:      #0c1424;
+  --bd:      rgba(255,255,255,0.042);
+  --bd2:     rgba(255,255,255,0.085);
+  --c:       #00e5ff;
+  --c2:      #7df4ff;
+  --v:       #7c3aed;
+  --v2:      #a78bfa;
+  --g:       #00ffa3;
+  --text:    #e4f0ff;
+  --sub:     #4d6585;
+  --sub2:    #344860;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;}
+
+/* noise */
+body::after{content:'';position:fixed;inset:0;opacity:.022;pointer-events:none;z-index:9998;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* cursor */
+
+
+/* BG orbs */
+.bg-wrap{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);}
+.o1{width:800px;height:800px;top:-260px;right:-200px;background:radial-gradient(circle,rgba(0,229,255,.065),transparent 65%);animation:of1 22s ease-in-out infinite alternate;}
+.o2{width:700px;height:700px;bottom:-250px;left:-150px;background:radial-gradient(circle,rgba(124,58,237,.065),transparent 65%);animation:of2 28s ease-in-out infinite alternate;}
+.o3{width:450px;height:450px;top:45%;left:38%;background:radial-gradient(circle,rgba(0,255,163,.035),transparent 65%);animation:of1 18s ease-in-out infinite alternate-reverse;}
+@keyframes of1{from{transform:translate(0,0)scale(1);}to{transform:translate(50px,70px)scale(1.1);}}
+@keyframes of2{from{transform:translate(0,0);}to{transform:translate(-50px,-60px)scale(1.08);}}
+
+/* grid */
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,229,255,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.016) 1px,transparent 1px);background-size:54px 54px;}
+
+/* bubbles */
+#bubblesWrap{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.bubble{position:absolute;border-radius:50%;border:1px solid rgba(0,229,255,.055);background:radial-gradient(circle at 30% 30%,rgba(0,229,255,.035),transparent 70%);opacity:0;animation:bRise linear infinite;}
+@keyframes bRise{0%{transform:translateY(0)scale(1);opacity:0;}8%{opacity:.9;}88%{opacity:.35;}100%{transform:translateY(-110vh)scale(1.15);opacity:0;}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(3,7,14,.88);backdrop-filter:blur(32px);border-bottom:1px solid var(--bd);}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;}
+.logo-icon{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(0,229,255,.05));border:1px solid rgba(0,229,255,.22);display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 0 14px rgba(0,229,255,.12);}
+.logo-text{font-weight:800;font-size:18px;color:var(--text);letter-spacing:-.3px;}
+.logo-text em{font-style:normal;color:var(--c);}
+.logo-live{width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 9px var(--g);animation:bl 2s infinite;align-self:flex-start;margin-top:5px;}
+@keyframes bl{0%,100%{opacity:1;}50%{opacity:.18;}}
+
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+.nav-links a{color:var(--sub);text-decoration:none;font-size:13px;font-weight:600;padding:7px 14px;border-radius:100px;transition:all .2s;border:1px solid transparent;}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.038);border-color:var(--bd2);}
+.btn-nav{background:linear-gradient(135deg,var(--c),#0099bb)!important;color:#03070e!important;font-weight:800!important;font-size:12px!important;border:none!important;box-shadow:0 0 18px rgba(0,229,255,.22);transition:all .25s!important;}
+.btn-nav:hover{transform:translateY(-2px)!important;box-shadow:0 0 34px rgba(0,229,255,.44)!important;}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 40px 80px;}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,255,.055);border:1px solid rgba(0,229,255,.14);border-radius:100px;padding:6px 18px;font-size:11px;font-weight:700;color:var(--c);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:30px;animation:fu .7s ease both;}
+.pdot{width:6px;height:6px;background:var(--g);border-radius:50%;box-shadow:0 0 8px var(--g);animation:bl 2s infinite;}
+.hero-label{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--sub2);margin-bottom:14px;animation:fu .7s .06s ease both;}
+.hero-title{font-weight:900;font-size:clamp(46px,7vw,92px);line-height:.92;letter-spacing:-3px;margin-bottom:6px;animation:fu .7s .1s ease both;}
+.hero-title .l1{display:block;color:var(--text);}
+.hero-title .l2{display:block;background:linear-gradient(100deg,var(--c) 0%,var(--c2) 45%,#60efff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:shim 5s linear infinite;}
+@keyframes shim{from{background-position:0%}to{background-position:200%}}
+.hero-sub{font-size:16px;color:var(--sub);max-width:460px;line-height:1.8;margin:22px auto 44px;font-weight:400;animation:fu .7s .18s ease both;}
+.hero-sub strong{color:var(--text);font-weight:600;}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:64px;animation:fu .7s .24s ease both;}
+.cta-a{background:linear-gradient(135deg,var(--c),#0099bb);color:#03070e;padding:14px 36px;border-radius:100px;font-weight:800;font-size:14px;letter-spacing:.3px;text-decoration:none;box-shadow:0 0 28px rgba(0,229,255,.28);transition:all .25s;position:relative;overflow:hidden;}
+.cta-a::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.14),transparent);opacity:0;transition:opacity .25s;}
+.cta-a:hover{transform:translateY(-3px);box-shadow:0 0 48px rgba(0,229,255,.5);}
+.cta-a:hover::after{opacity:1;}
+.cta-b{background:transparent;color:var(--text);padding:14px 36px;border-radius:100px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--bd2);transition:all .25s;}
+.cta-b:hover{background:rgba(255,255,255,.04);transform:translateY(-3px);border-color:rgba(255,255,255,.14);}
+.cta-v{background:linear-gradient(135deg,var(--v),#4f46e5);color:#fff;padding:14px 36px;border-radius:100px;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 0 24px rgba(124,58,237,.28);transition:all .25s;}
+.cta-v:hover{transform:translateY(-3px);box-shadow:0 0 42px rgba(124,58,237,.5);}
+.hero-stats{display:flex;gap:56px;animation:fu .7s .32s ease both;}
+.stat{text-align:center;}
+.sn{font-weight:800;font-size:34px;color:var(--c);display:block;line-height:1;text-shadow:0 0 28px rgba(0,229,255,.38);}
+.sl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sub2);margin-top:5px;}
+.scroll-h{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--sub2);font-size:9px;letter-spacing:3px;text-transform:uppercase;animation:bob 3s ease-in-out infinite;}
+.sbar{width:1px;height:36px;background:linear-gradient(var(--c),transparent);}
+@keyframes bob{0%,100%{opacity:1;transform:translateX(-50%) translateY(0);}50%{opacity:.35;transform:translateX(-50%) translateY(8px);}}
+@keyframes fu{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+/* WRAP */
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:80px 40px;}
+.s-eye{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--c);display:inline-flex;align-items:center;gap:7px;margin-bottom:10px;}
+.s-eye .edot{width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 7px var(--c);}
+.s-title{font-weight:800;font-size:clamp(26px,3.2vw,40px);letter-spacing:-1.2px;color:var(--text);line-height:1.1;}
+.s-desc{color:var(--sub);font-size:14.5px;margin-top:8px;line-height:1.65;}
+.s-hd{margin-bottom:44px;}
+.gbar{width:38px;height:2px;background:linear-gradient(90deg,var(--c),transparent);margin-top:14px;border-radius:2px;}
+
+/* TABS — pill group */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:36px;padding:5px;background:var(--s1);border-radius:100px;border:1px solid var(--bd);width:fit-content;max-width:100%;}
+.tab{padding:9px 20px;border-radius:100px;background:transparent;color:var(--sub);font-size:12px;font-weight:700;letter-spacing:.3px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .22s;border:none;outline:none;white-space:nowrap;}
+.tab:hover{color:var(--text);}
+.tab.on{background:linear-gradient(135deg,var(--c),#0099bb);color:#03070e;box-shadow:0 0 18px rgba(0,229,255,.28),0 0 36px rgba(0,229,255,.1);}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+
+/* CARD */
+.card{position:relative;background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:22px;transition:all .3s cubic-bezier(.22,1,.36,1);overflow:hidden;cursor:pointer;}
+.card-shine{position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:0;transition:opacity .3s;}
+.card:hover{transform:translateY(-6px);border-color:rgba(0,229,255,.14);}
+.card:hover .card-shine{opacity:1;}
+
+/* glow on click */
+.glow-c.lit{border-color:rgba(0,229,255,.45)!important;box-shadow:0 0 28px rgba(0,229,255,.18),0 0 56px rgba(0,229,255,.08)!important;animation:glC .45s ease;}
+.glow-v.lit{border-color:rgba(124,58,237,.5)!important;box-shadow:0 0 28px rgba(124,58,237,.22),0 0 56px rgba(124,58,237,.09)!important;animation:glV .45s ease;}
+@keyframes glC{50%{box-shadow:0 0 60px rgba(0,229,255,.38);}}
+@keyframes glV{50%{box-shadow:0 0 60px rgba(124,58,237,.38);}}
+
+/* ripple */
+.rpl{position:absolute;border-radius:50%;background:rgba(0,229,255,.12);transform:scale(0);animation:rplOut .5s ease-out forwards;pointer-events:none;}
+@keyframes rplOut{to{transform:scale(4);opacity:0;}}
+
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;}
+.card-left{display:flex;align-items:center;gap:13px;}
+.icon-box{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid rgba(255,255,255,.055);}
+.c-name{font-weight:700;font-size:16px;color:var(--text);line-height:1.2;}
+.c-cat{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--sub);margin-top:3px;}
+.badge{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:7px;flex-shrink:0;}
+.bc{background:rgba(0,229,255,.09);border:1px solid rgba(0,229,255,.2);color:var(--c);}
+.bg2{background:rgba(0,255,163,.09);border:1px solid rgba(0,255,163,.2);color:var(--g);}
+.bv{background:rgba(124,58,237,.09);border:1px solid rgba(124,58,237,.22);color:var(--v2);}
+.tiers{display:flex;flex-direction:column;gap:7px;}
+.tier{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--s2);border-radius:10px;border:1px solid transparent;transition:all .2s;}
+.tier:hover{border-color:rgba(0,229,255,.1);background:rgba(0,229,255,.025);}
+.tl{display:flex;flex-direction:column;}
+.tt{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--c);}
+.td{font-size:12px;color:var(--sub);font-weight:500;margin-top:1px;}
+.tp{font-weight:800;font-size:20px;color:var(--c);}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:16px;border-top:1px solid var(--bd);}
+.avail{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--g);}
+.adot{width:6px;height:6px;background:var(--g);border-radius:50%;box-shadow:0 0 8px var(--g);animation:bl 2s infinite;}
+.obtn{background:linear-gradient(135deg,var(--c),#0099bb);color:#03070e;border:none;padding:10px 22px;border-radius:100px;font-weight:800;font-size:12px;cursor:pointer;font-family:'Outfit',sans-serif;text-decoration:none;display:inline-block;transition:all .22s;box-shadow:0 0 12px rgba(0,229,255,.18);}
+.obtn:hover{transform:scale(1.06);box-shadow:0 0 26px rgba(0,229,255,.42);}
+.obtn:active{transform:scale(.96);}
+
+/* empty */
+.empty-n{grid-column:1/-1;text-align:center;padding:64px 20px;background:var(--s1);border:1px dashed rgba(0,229,255,.1);border-radius:20px;}
+.empty-n p{color:var(--sub);font-size:13.5px;margin-top:8px;line-height:1.7;}
+
+/* RESELLER */
+.rsbox{background:linear-gradient(135deg,rgba(124,58,237,.09),rgba(79,70,229,.055));border:1px solid rgba(124,58,237,.18);border-radius:24px;padding:56px 48px;text-align:center;position:relative;overflow:hidden;}
+.rsbox::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:280px;background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,.13) 0%,transparent 70%);pointer-events:none;}
+
+.rs-stats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:30px;}
+.rs-chip{background:rgba(124,58,237,.09);border:1px solid rgba(124,58,237,.2);border-radius:14px;padding:18px 26px;text-align:center;min-width:118px;transition:all .3s;cursor:default;}
+.rs-chip:hover{border-color:rgba(124,58,237,.4);transform:translateY(-3px);}
+.rsc-val{font-size:28px;font-weight:900;color:var(--v2);}
+.rsc-lbl{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--sub);margin-top:4px;}
+.price-box{background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(79,70,229,.09));border:1px solid rgba(124,58,237,.26);border-radius:16px;padding:20px 36px;display:inline-flex;align-items:center;margin-bottom:28px;cursor:default;transition:all .3s;}
+.price-box:hover{border-color:rgba(124,58,237,.48);box-shadow:0 0 28px rgba(124,58,237,.14);}
+
+/* BENEFIT */
+.ben-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px;margin-top:32px;}
+.ben-card{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:22px;transition:all .3s;cursor:default;position:relative;overflow:hidden;}
+.ben-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--v2),transparent);opacity:0;transition:opacity .3s;}
+.ben-card:hover{border-color:rgba(124,58,237,.22);transform:translateY(-4px);}
+.ben-card:hover::after{opacity:1;}
+.ben-icon{font-size:26px;margin-bottom:12px;}
+.ben-title{font-weight:700;font-size:15px;color:var(--text);margin-bottom:6px;}
+.ben-desc{font-size:13px;color:var(--sub);line-height:1.65;}
+
+/* PREMIUM */
+.prem-box{background:linear-gradient(135deg,rgba(0,229,255,.065),rgba(0,153,187,.038));border:1px solid rgba(0,229,255,.14);border-radius:24px;padding:56px 48px;text-align:center;position:relative;overflow:hidden;}
+.prem-box::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:280px;background:radial-gradient(ellipse at 50% 0%,rgba(0,229,255,.08) 0%,transparent 70%);pointer-events:none;}
+.prem-chip{background:rgba(0,229,255,.065);border:1px solid rgba(0,229,255,.16);border-radius:14px;padding:18px 24px;text-align:center;min-width:118px;transition:all .3s;cursor:default;}
+.prem-chip:hover{border-color:rgba(0,229,255,.35);transform:translateY(-3px);}
+.prem-val{font-size:28px;font-weight:900;color:var(--c);}
+.prem-lbl{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--sub);margin-top:4px;}
+
+/* CONTACT */
+.cbox{background:var(--s1);border:1px solid var(--bd2);border-radius:28px;padding:72px 48px;text-align:center;position:relative;overflow:hidden;}
+.cbox::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:700px;height:280px;background:radial-gradient(ellipse at 50% 0%,rgba(0,229,255,.048) 0%,transparent 70%);pointer-events:none;}
+.cbox h2{font-weight:900;font-size:clamp(26px,4vw,44px);letter-spacing:-1.2px;margin-bottom:10px;}
+.cbox p{color:var(--sub);font-size:15px;margin-bottom:48px;}
+.ccards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:44px;}
+.ccard{background:var(--s2);border:1px solid var(--bd2);border-radius:16px;padding:20px 28px;display:flex;align-items:center;gap:14px;min-width:200px;text-decoration:none;transition:all .25s;}
+.ccard:hover{border-color:rgba(0,229,255,.2);transform:translateY(-4px);box-shadow:0 16px 44px rgba(0,0,0,.4);}
+.cci{font-size:26px;}
+.ccl{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--sub);}
+.ccv{font-weight:700;font-size:14px;color:var(--text);margin-top:3px;}
+.pay-lbl{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--sub);margin-bottom:16px;}
+.pay-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.pay-chip{background:var(--s2);border:1px solid var(--bd2);border-radius:10px;padding:11px 24px;font-weight:800;font-size:13px;color:var(--text);letter-spacing:.5px;transition:all .2s;cursor:default;}
+.pay-chip:hover{border-color:rgba(0,229,255,.24);color:var(--c);}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bd2),transparent);margin:0 40px;}
+
+/* FOOTER */
+footer{position:relative;z-index:1;padding:28px 40px;text-align:center;border-top:1px solid var(--bd);font-size:12px;color:var(--sub);font-weight:500;}
+footer b{color:var(--c);font-weight:800;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+
+/* section pill label */
+.s-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 14px 5px 9px;border-radius:100px;margin-bottom:12px;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;}
+.s-pill .sp-dot{width:5px;height:5px;border-radius:50%;}
+
+/* APK LIST */
+.apk-list{display:flex;flex-direction:column;gap:10px;}
+.apk-row{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--s1);border:1px solid var(--bd);border-radius:14px;transition:all .25s;cursor:default;}
+.apk-row:hover{border-color:rgba(0,229,255,.14);transform:translateX(4px);}
+.apk-left{display:flex;align-items:center;gap:14px;}
+.apk-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:1px solid rgba(255,255,255,.055);}
+.apk-name{font-weight:700;font-size:15px;color:var(--text);}
+.apk-sub{font-size:11px;color:var(--sub);margin-top:2px;}
+.apk-btn{background:linear-gradient(135deg,var(--c),#0099bb);color:#03070e;border:none;padding:9px 22px;border-radius:100px;font-weight:800;font-size:12px;cursor:pointer;font-family:'Outfit',sans-serif;text-decoration:none;white-space:nowrap;transition:all .22s;box-shadow:0 0 10px rgba(0,229,255,.16);}
+.apk-btn:hover{transform:scale(1.06);box-shadow:0 0 22px rgba(0,229,255,.38);}
+
+/* MURBUILD GRID */
+.murb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.murb-card{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:22px;transition:all .3s;cursor:default;position:relative;overflow:hidden;}
+.murb-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:0;transition:opacity .3s;}
+.murb-card:hover{border-color:rgba(0,229,255,.14);transform:translateY(-4px);}
+.murb-card:hover::before{opacity:1;}
+.murb-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.murb-icon{font-size:24px;}
+.murb-tag{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);color:var(--c);padding:3px 9px;border-radius:6px;}
+.murb-name{font-weight:700;font-size:16px;color:var(--text);margin-bottom:6px;}
+.murb-price{font-weight:900;font-size:26px;color:var(--c);letter-spacing:-.5px;margin-bottom:4px;}
+.murb-note{font-size:12px;color:var(--sub);}
+
+/* PCA PRICE CHIPS */
+.pca-prices{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px;}
+.pca-chip{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:14px 20px;text-align:center;min-width:110px;transition:all .25s;cursor:default;}
+.pca-chip:hover{transform:translateY(-3px);}
+.pca-role{font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.5px;margin-bottom:5px;}
+.pca-price{font-weight:900;font-size:18px;color:var(--c);}
+
+/* PCA BENEFIT GRID */
+.pca-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.pca-card{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:22px;transition:all .3s;position:relative;overflow:hidden;}
+.pca-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:0;transition:opacity .3s;}
+.pca-card:hover{transform:translateY(-4px);}
+.pca-card:hover::before{opacity:1;}
+.pca-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.pca-icon{font-size:26px;flex-shrink:0;}
+.pca-rname{font-weight:800;font-size:16px;color:var(--text);line-height:1.2;}
+.pca-rprice{font-weight:700;font-size:13px;color:var(--c);margin-top:2px;}
+.pca-list{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.pca-list li{font-size:12.5px;color:var(--sub);line-height:1.5;padding-left:14px;position:relative;}
+.pca-list li::before{content:'·';position:absolute;left:0;color:var(--c);font-weight:900;}
+
+/* WA float */
+#wa-float{position:fixed;bottom:24px;right:20px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+#wa-popup{display:none;background:var(--s1);border:1px solid var(--bd2);border-radius:18px;padding:14px;width:238px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(0,229,255,.04);}
+.pop-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;padding:0 4px;}
+.wa-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--s2);border-radius:11px;text-decoration:none;margin-bottom:6px;transition:all .2s;border:1px solid var(--bd);}
+.wa-item:last-child{margin-bottom:0;}
+.wa-item:hover{border-color:rgba(0,229,255,.16);}
+.wa-ico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.wa-n{font-size:12px;font-weight:700;color:var(--text);}
+.wa-s{font-size:10px;color:var(--sub);}
+.wa-btn{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#25d366,#128c7e);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.42);transition:all .25s;}
+.wa-btn:hover{transform:scale(1.09);box-shadow:0 4px 32px rgba(37,211,102,.62);}
+
+/* mobile */
+@media(max-width:768px){
+  nav{padding:0 16px;}
+  .nav-links li:not(:last-child){display:none;}
+  .hero{padding:90px 20px 50px;}
+  .hero-title{font-size:clamp(40px,10vw,54px);letter-spacing:-2px;}
+  .hero-ctas{flex-direction:column;align-items:center;gap:10px;margin-bottom:44px;}
+  .cta-a,.cta-b,.cta-v{width:100%;max-width:290px;text-align:center;padding:13px 20px;}
+  .hero-stats{gap:24px;}
+  .sn{font-size:28px;}
+  .wrap{padding:36px 16px;}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-radius:14px;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{flex-shrink:0;}
+  .grid{grid-template-columns:1fr;gap:12px;}
+  .card{padding:16px;}
+  .cbox{padding:32px 20px;}
+  .ccards{flex-direction:column;align-items:center;}
+  .ccard{width:100%;max-width:300px;}
+  .rsbox,.prem-box{padding:32px 20px;}
+  .ben-grid{grid-template-columns:1fr;}
+  .divider{margin:0 16px;}
+  .scroll-h{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-wrap">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+</div>
+<div class="bg-grid"></div>
+<div id="bubblesWrap"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon">⚡</div>
+    <span class="logo-text">Nearly<em>Store</em></span>
+    <div class="logo-live"></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#produk">Produk</a></li>
+    <li><a href="#reseller">Reseller</a></li>
+    <li><a href="#apk">List APK</a></li>
+    <li><a href="#murbuild">Murbuild</a></li>
+    <li><a href="#murbuild-prime">Prime Code</a></li>
+    <li><a href="#rodx">Team RODx</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+    <li><a href="https://t.me/myselfiyi" class="btn-nav">Order Sekarang ✦</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="pill"><span class="pdot"></span>Open — Siap Melayani</div>
+  <div class="hero-label">Digital Services Store</div>
+  <h1 class="hero-title">
+    <span class="l1">Solusi Digital</span>
+    <span class="l2">Terlengkap</span>
+  </h1>
+  <p class="hero-sub">Kebutuhan <strong>WhatsApp, Panel, APK Bug</strong> dan layanan digital lainnya.<br>Terpercaya, cepat, dan bergaransi penuh.</p>
+  <div class="hero-ctas">
+    <a href="#produk" class="cta-a glow-c">Lihat Produk ↓</a>
+    <a href="#kontak" class="cta-b glow-c">Hubungi Kami</a>
+    <a href="#reseller" class="cta-v glow-v">👑 Join Reseller</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="sn">24/7</span><span class="sl">Support</span></div>
+    <div class="stat"><span class="sn">100%</span><span class="sl">Garansi</span></div>
+    <div class="stat"><span class="sn">Fast</span><span class="sl">Respon</span></div>
+  </div>
+  <div class="scroll-h"><div class="sbar"></div>scroll</div>
+</div>
+
+<!-- PRODUK -->
+<div class="wrap" id="produk">
+  <div class="s-hd reveal">
+    <div class="s-pill" style="background:rgba(0,229,255,.055);border:1px solid rgba(0,229,255,.13);color:var(--c);"><span class="sp-dot" style="background:var(--c);box-shadow:0 0 7px var(--c);"></span>Katalog Lengkap</div>
+    <h2 class="s-title">Produk Nearly</h2>
+    <p class="s-desc">Semua kebutuhan digital tersedia. Harga bersaing, proses kilat!</p>
+    <div class="gbar"></div>
+  </div>
+
+  <div class="tabs reveal">
+    <button class="tab on" onclick="filterTab(this,'all')">✦ Semua</button>
+    <button class="tab" onclick="filterTab(this,'whatsapp')">💬 WhatsApp</button>
+    <button class="tab" onclick="filterTab(this,'panel')">🖥️ Panel</button>
+    <button class="tab" onclick="filterTab(this,'apkbug')">⚡ APK Bug</button>
+    <button class="tab" onclick="filterTab(this,'lainnya')">📦 Lainnya</button>
+  </div>
+
+  <div class="grid reveal" id="produkGrid">
+
+    <!-- ALL BASE BUG -->
+    <div class="card glow-c" data-cat="apkbug">
+      <div class="card-shine"></div>
+      <div class="card-head">
+        <div class="card-left">
+          <div class="icon-box" style="background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(0,229,255,.04));">⚡</div>
+          <div>
+            <div class="c-name">All Base Bug</div>
+            <div class="c-cat">APK Bug</div>
+          </div>
+        </div>
+        <span class="badge bc">HOT</span>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tl"><span class="tt">Harga</span><span class="td">Per paket</span></div>
+          <span class="tp">Rp 15.000</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="avail"><span class="adot"></span>Tersedia</div>
+        <a href="https://t.me/myselfiyi" class="obtn" target="_blank">Order →</a>
+      </div>
+    </div>
+
+    <!-- JASA GANTI FONT -->
+    <div class="card glow-c" data-cat="lainnya">
+      <div class="card-shine"></div>
+      <div class="card-head">
+        <div class="card-left">
+          <div class="icon-box" style="background:linear-gradient(135deg,rgba(0,255,163,.14),rgba(0,255,163,.04));">✍️</div>
+          <div>
+            <div class="c-name">Jasa Ganti Font</div>
+            <div class="c-cat">Jasa</div>
+          </div>
+        </div>
+        <span class="badge bg2">MURAH</span>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tl"><span class="tt">Harga</span><span class="td">Per request</span></div>
+          <span class="tp">Rp 5.000</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="avail"><span class="adot"></span>Tersedia</div>
+        <a href="https://t.me/myselfiyi" class="obtn" target="_blank">Order →</a>
+      </div>
+    </div>
+
+    <!-- PARTNER LYI -->
+    <div class="card glow-v" data-cat="lainnya">
+      <div class="card-shine"></div>
+      <div class="card-head">
+        <div class="card-left">
+          <div class="icon-box" style="background:linear-gradient(135deg,rgba(124,58,237,.18),rgba(124,58,237,.05));">🤝</div>
+          <div>
+            <div class="c-name">Partner Lyi</div>
+            <div class="c-cat">Partnership</div>
+          </div>
+        </div>
+        <span class="badge bv">PARTNER</span>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tl"><span class="tt">Harga</span><span class="td">Per bulan</span></div>
+          <span class="tp" style="color:var(--v2);">Rp 25.000</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="avail"><span class="adot"></span>Tersedia</div>
+        <a href="https://t.me/myselfiyi" class="obtn" style="background:linear-gradient(135deg,var(--v),#4f46e5);box-shadow:0 0 12px rgba(124,58,237,.25);" target="_blank">Order →</a>
+      </div>
+    </div>
+
+    <!-- APK MANTAX -->
+    <div class="card glow-c" data-cat="apkbug">
+      <div class="card-shine"></div>
+      <div class="card-head">
+        <div class="card-left">
+          <div class="icon-box" style="background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(0,229,255,.04));">📱</div>
+          <div>
+            <div class="c-name">APK Mantax</div>
+            <div class="c-cat">APK Bug</div>
+          </div>
+        </div>
+        <span class="badge bc">APK</span>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tl"><span class="tt">Harga</span><span class="td">Tanya admin</span></div>
+          <span class="tp">DM</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="avail"><span class="adot"></span>Tersedia</div>
+        <a href="https://t.me/myselfiyi" class="obtn" target="_blank">Order →</a>
+      </div>
+    </div>
+
+    <!-- APK OTAX -->
+    <div class="card glow-c" data-cat="apkbug">
+      <div class="card-shine"></div>
+      <div class="card-head">
+        <div class="card-left">
+          <div class="icon-box" style="background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(0,229,255,.04));">📱</div>
+          <div>
+            <div class="c-name">APK Otax</div>
+            <div class="c-cat">APK Bug</div>
+          </div>
+        </div>
+        <span class="badge bc">APK</span>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tl"><span class="tt">Harga</span><span class="td">Tanya admin</span></div>
+          <span class="tp">DM</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="avail"><span class="adot"></span>Tersedia</div>
+        <a href="https://t.me/myselfiyi" class="obtn" target="_blank">Order →</a>
+      </div>
+    </div>
+
+    <!-- APK RODs -->
+    <div class="card glow-c" data-cat="apkbug">
+      <div class="card-shine"></div>
+      <div class="card-head">
+        <div class="card-left">
+          <div class="icon-box" style="background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(0,229,255,.04));">📱</div>
+          <div>
+            <div class="c-name">APK RODs</div>
+            <div class="c-cat">APK Bug</div>
+          </div>
+        </div>
+        <span class="badge bc">APK</span>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tl"><span class="tt">Harga</span><span class="td">Tanya admin</span></div>
+          <span class="tp">DM</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="avail"><span class="adot"></span>Tersedia</div>
+        <a href="https://t.me/myselfiyi" class="obtn" target="_blank">Order →</a>
+      </div>
+    </div>
+
+    <!-- SC POSAIDON -->
+    <div class="card glow-c" data-cat="lainnya">
+      <div class="card-shine"></div>
+      <div class="card-head">
+        <div class="card-left">
+          <div class="icon-box" style="background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(0,180,255,.04));">🌊</div>
+          <div>
+            <div class="c-name">SC Posaidon</div>
+            <div class="c-cat">Source Code</div>
+          </div>
+        </div>
+        <span class="badge bc">SC</span>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tl"><span class="tt">Harga</span><span class="td">Tanya admin</span></div>
+          <span class="tp">DM</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="avail"><span class="adot"></span>Tersedia</div>
+        <a href="https://t.me/myselfiyi" class="obtn" target="_blank">Order →</a>
+      </div>
+    </div>
+
+    <!-- SC NEARLY V3.1 -->
+    <div class="card glow-c" data-cat="lainnya">
+      <div class="card-shine"></div>
+      <div class="card-head">
+        <div class="card-left">
+          <div class="icon-box" style="background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(0,229,255,.04));">⚡</div>
+          <div>
+            <div class="c-name">SC Nearly V3.1</div>
+            <div class="c-cat">Source Code</div>
+          </div>
+        </div>
+        <span class="badge bc">SC</span>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tl"><span class="tt">Harga</span><span class="td">Tanya admin</span></div>
+          <span class="tp">DM</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="avail"><span class="adot"></span>Tersedia</div>
+        <a href="https://t.me/myselfiyi" class="obtn" target="_blank">Order →</a>
+      </div>
+    </div>
+
+    <!-- PANEL LEGAL PRIVATE -->
+    <div class="card glow-v" data-cat="panel">
+      <div class="card-shine"></div>
+      <div class="card-head">
+        <div class="card-left">
+          <div class="icon-box" style="background:linear-gradient(135deg,rgba(124,58,237,.18),rgba(124,58,237,.05));">🖥️</div>
+          <div>
+            <div class="c-name">Panel Legal Private</div>
+            <div class="c-cat">Panel</div>
+          </div>
+        </div>
+        <span class="badge bv">PRIVATE</span>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tl"><span class="tt">Harga</span><span class="td">Tanya admin</span></div>
+          <span class="tp" style="color:var(--v2);">Rp 15.000</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="avail"><span class="adot"></span>Tersedia</div>
+        <a href="https://t.me/myselfiyi" class="obtn" style="background:linear-gradient(135deg,var(--v),#4f46e5);box-shadow:0 0 12px rgba(124,58,237,.25);" target="_blank">Order →</a>
+      </div>
+    </div>
+
+    <!-- MURBUILD 15K -->
+    <div class="card glow-c" data-cat="lainnya">
+      <div class="card-shine"></div>
+      <div class="card-head">
+        <div class="card-left">
+          <div class="icon-box" style="background:linear-gradient(135deg,rgba(0,255,163,.14),rgba(0,255,163,.04));">🔥</div>
+          <div>
+            <div class="c-name">Murbuild</div>
+            <div class="c-cat">Harga Spesial</div>
+          </div>
+        </div>
+        <span class="badge bg2">MURAH</span>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tl"><span class="tt">Harga</span><span class="td">Per paket</span></div>
+          <span class="tp" style="color:var(--g);">Rp 15.000</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="avail"><span class="adot"></span>Tersedia</div>
+        <a href="https://t.me/myselfiyi" class="obtn" style="background:linear-gradient(135deg,var(--g),#00cc80);color:#03070e;box-shadow:0 0 12px rgba(0,255,163,.22);" target="_blank">Order →</a>
+      </div>
+    </div>
+
+    <!-- VPS ILEGAL -->
+    <div class="card glow-c" data-cat="panel">
+      <div class="card-shine"></div>
+      <div class="card-head">
+        <div class="card-left">
+          <div class="icon-box" style="background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(0,229,255,.04));">🖥️</div>
+          <div>
+            <div class="c-name">VPS Ilegal</div>
+            <div class="c-cat">Panel / VPS</div>
+          </div>
+        </div>
+        <span class="badge bc">VPS</span>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tl"><span class="tt">Harga</span><span class="td">Tanya admin</span></div>
+          <span class="tp">DM</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="avail"><span class="adot"></span>Tersedia</div>
+        <a href="https://t.me/myselfiyi" class="obtn" target="_blank">Order →</a>
+      </div>
+    </div>
+
+    <!-- RESELLER APK BUG RODs x NEARLY -->
+    <div class="card glow-v" data-cat="apkbug">
+      <div class="card-shine"></div>
+      <div class="card-head">
+        <div class="card-left">
+          <div class="icon-box" style="background:linear-gradient(135deg,rgba(124,58,237,.18),rgba(124,58,237,.05));">👑</div>
+          <div>
+            <div class="c-name">Reseller APK Bug RODs × Nearly</div>
+            <div class="c-cat">Reseller</div>
+          </div>
+        </div>
+        <span class="badge bv">RESELLER</span>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tl"><span class="tt">Harga</span><span class="td">Tanya admin</span></div>
+          <span class="tp" style="color:var(--v2);">DM</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="avail"><span class="adot"></span>Tersedia</div>
+        <a href="https://t.me/myselfiyi" class="obtn" style="background:linear-gradient(135deg,var(--v),#4f46e5);box-shadow:0 0 12px rgba(124,58,237,.25);" target="_blank">Order →</a>
+      </div>
+    </div>
+
+    <!-- MEMBER APK BUG RODs x NEARLY -->
+    <div class="card glow-v" data-cat="apkbug">
+      <div class="card-shine"></div>
+      <div class="card-head">
+        <div class="card-left">
+          <div class="icon-box" style="background:linear-gradient(135deg,rgba(124,58,237,.18),rgba(124,58,237,.05));">🎟️</div>
+          <div>
+            <div class="c-name">Member APK Bug RODs × Nearly</div>
+            <div class="c-cat">Member</div>
+          </div>
+        </div>
+        <span class="badge bv">MEMBER</span>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <div class="tl"><span class="tt">Harga</span><span class="td">Tanya admin</span></div>
+          <span class="tp" style="color:var(--v2);">DM</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="avail"><span class="adot"></span>Tersedia</div>
+        <a href="https://t.me/myselfiyi" class="obtn" style="background:linear-gradient(135deg,var(--v),#4f46e5);box-shadow:0 0 12px rgba(124,58,237,.25);" target="_blank">Order →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- RESELLER -->
+<div class="wrap" id="reseller" style="padding-bottom:0;">
+  <div class="s-hd reveal">
+    <div class="s-pill" style="background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.16);color:var(--v2);"><span class="sp-dot" style="background:var(--v2);box-shadow:0 0 7px var(--v2);"></span>Program Reseller</div>
+    <h2 class="s-title">Bergabung Jadi Reseller</h2>
+    <p class="s-desc">Jualan produk digital Nearly, untung masuk kantong sendiri!</p>
+    <div class="gbar" style="background:linear-gradient(90deg,var(--v2),transparent);"></div>
+  </div>
+
+  <div class="reveal rsbox">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,.13);border:1px solid rgba(124,58,237,.26);border-radius:100px;padding:6px 16px;font-size:11px;font-weight:800;color:var(--v2);letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;">👑 RESELLER NEARLY</div>
+    <h2 style="font-weight:900;font-size:clamp(22px,3.5vw,40px);letter-spacing:-1.2px;margin-bottom:10px;">Daftar Sekarang, <span style="background:linear-gradient(135deg,var(--v2),#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Mulai Cuan!</span></h2>
+    <p style="color:var(--sub);font-size:15px;margin-bottom:32px;max-width:430px;margin-left:auto;margin-right:auto;line-height:1.75;">Akses semua produk dengan harga reseller spesial. Modal kecil, profit besar. Admin siap bantu 24/7!</p>
+
+    <div class="rs-stats">
+      <div class="rs-chip glow-v"><div class="rsc-val">All</div><div class="rsc-lbl">Akses Produk</div></div>
+      <div class="rs-chip glow-v"><div class="rsc-val">Harga</div><div class="rsc-lbl">Spesial</div></div>
+      <div class="rs-chip glow-v"><div class="rsc-val">24/7</div><div class="rsc-lbl">Support</div></div>
+    </div>
+
+    <p style="color:var(--sub);font-size:14px;margin-bottom:28px;">Untuk info harga & syarat reseller, langsung hubungi admin kami via Telegram.</p>
+    <a href="https://t.me/myselfiyi" class="cta-v glow-v" style="display:inline-block;padding:14px 40px;">✈️ Hubungi Admin →</a>
+  </div>
+</div>
+
+<!-- BENEFIT -->
+<div class="wrap" style="padding-top:52px;">
+  <div class="s-hd reveal">
+    <div class="s-pill" style="background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.16);color:var(--v2);"><span class="sp-dot" style="background:var(--v2);box-shadow:0 0 7px var(--v2);"></span>Keuntungan</div>
+    <h2 class="s-title">Benefit Reseller Nearly</h2>
+    <p class="s-desc">Ini yang kamu dapatkan setelah bergabung!</p>
+    <div class="gbar" style="background:linear-gradient(90deg,var(--v2),transparent);"></div>
+  </div>
+  <div class="ben-grid reveal">
+    <div class="ben-card glow-v"><div class="ben-icon">💰</div><div class="ben-title">Harga Spesial Reseller</div><div class="ben-desc">Harga jauh lebih murah dari harga normal untuk semua produk NearlyStore.</div></div>
+    <div class="ben-card glow-v"><div class="ben-icon">📦</div><div class="ben-title">Akses Semua Produk</div><div class="ben-desc">Langsung bisa jual semua produk yang tersedia tanpa batas dan tanpa minimum order.</div></div>
+    <div class="ben-card glow-v"><div class="ben-icon">🛠️</div><div class="ben-title">Support Admin 24/7</div><div class="ben-desc">Tim admin siap bantu kapanpun — order, kendala teknis, hingga konsultasi strategi jualan.</div></div>
+    <div class="ben-card glow-v"><div class="ben-icon">📈</div><div class="ben-title">Profit Bebas Tentukan</div><div class="ben-desc">Kamu bebas menentukan harga jual ke pelangganmu. Untung full masuk kantong!</div></div>
+    <div class="ben-card glow-v"><div class="ben-icon">🔄</div><div class="ben-title">Update Produk Rutin</div><div class="ben-desc">Produk terus diupdate dan ditambah, kamu tidak akan kehabisan bahan jualan.</div></div>
+    <div class="ben-card glow-v"><div class="ben-icon">💬</div><div class="ben-title">Grup Eksklusif</div><div class="ben-desc">Masuk grup khusus reseller — info promo, update stok, dan tips jualan terbaru.</div></div>
+  </div>
+</div>
+
+<div class="divider" style="margin-top:60px;"></div>
+
+<!-- LIST APK -->
+<div class="wrap" id="apk">
+  <div class="s-hd reveal">
+    <div class="s-pill" style="background:rgba(0,229,255,.055);border:1px solid rgba(0,229,255,.13);color:var(--c);"><span class="sp-dot" style="background:var(--c);box-shadow:0 0 7px var(--c);"></span>List APK</div>
+    <h2 class="s-title">Daftar APK Tersedia</h2>
+    <p class="s-desc">APK & SC pilihan, update terus, siap pakai!</p>
+    <div class="gbar"></div>
+  </div>
+  <div class="apk-list reveal">
+    <div class="apk-row glow-c"><div class="apk-left"><div class="apk-ico" style="background:linear-gradient(135deg,#071d30,#0a2d47);">📱</div><div><div class="apk-name">APK Mantax</div><div class="apk-sub">Bug premium · stabil</div></div></div><a href="https://t.me/myselfiyi" class="apk-btn" target="_blank">Order</a></div>
+    <div class="apk-row glow-c"><div class="apk-left"><div class="apk-ico" style="background:linear-gradient(135deg,#071d30,#0a2d47);">📱</div><div><div class="apk-name">APK Otax</div><div class="apk-sub">Bug premium · stabil</div></div></div><a href="https://t.me/myselfiyi" class="apk-btn" target="_blank">Order</a></div>
+    <div class="apk-row glow-c"><div class="apk-left"><div class="apk-ico" style="background:linear-gradient(135deg,#071d30,#0a2d47);">📱</div><div><div class="apk-name">APK RODs</div><div class="apk-sub">Bug premium · RODs × Nearly</div></div></div><a href="https://t.me/myselfiyi" class="apk-btn" target="_blank">Order</a></div>
+    <div class="apk-row glow-c"><div class="apk-left"><div class="apk-ico" style="background:linear-gradient(135deg,#001a2e,#002840);">🌊</div><div><div class="apk-name">SC Posaidon</div><div class="apk-sub">Source code · siap pakai</div></div></div><a href="https://t.me/myselfiyi" class="apk-btn" target="_blank">Order</a></div>
+    <div class="apk-row glow-c"><div class="apk-left"><div class="apk-ico" style="background:linear-gradient(135deg,#001626,#002238);">⚡</div><div><div class="apk-name">SC Nearly V3.1</div><div class="apk-sub">Source code · versi terbaru</div></div></div><a href="https://t.me/myselfiyi" class="apk-btn" target="_blank">Order</a></div>
+    <div class="apk-row glow-c"><div class="apk-left"><div class="apk-ico" style="background:linear-gradient(135deg,#0a2200,#143300);">🔥</div><div><div class="apk-name">All Base Bug</div><div class="apk-sub">Semua base · paket lengkap · 15K</div></div></div><a href="https://t.me/myselfiyi" class="apk-btn" target="_blank">Order</a></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- LIST MURBUILD -->
+<div class="wrap" id="murbuild">
+  <div class="s-hd reveal">
+    <div class="s-pill" style="background:rgba(0,255,163,.055);border:1px solid rgba(0,255,163,.13);color:var(--g);"><span class="sp-dot" style="background:var(--g);box-shadow:0 0 7px var(--g);"></span>Murbuild</div>
+    <h2 class="s-title">List Murbuild</h2>
+    <p class="s-desc">Produk harga terjangkau, kualitas tetap oke. Stok terbatas!</p>
+    <div class="gbar" style="background:linear-gradient(90deg,var(--g),transparent);"></div>
+  </div>
+  <div class="murb-grid reveal">
+    <div class="murb-card glow-c"><div class="murb-top"><span class="murb-icon">⚡</span><span class="murb-tag">MURBUILD</span></div><div class="murb-name">All Base Bug</div><div class="murb-price">Rp 15.000</div><div class="murb-note">Semua base bug tersedia</div><a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:14px;display:block;padding:10px;" target="_blank">Order →</a></div>
+    <div class="murb-card glow-c"><div class="murb-top"><span class="murb-icon">✍️</span><span class="murb-tag">MURBUILD</span></div><div class="murb-name">Jasa Ganti Font</div><div class="murb-price">Rp 5.000</div><div class="murb-note">Ganti font APK / SC kamu</div><a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:14px;display:block;padding:10px;" target="_blank">Order →</a></div>
+    <div class="murb-card glow-v"><div class="murb-top"><span class="murb-icon">🤝</span><span class="murb-tag" style="color:var(--v2);border-color:rgba(124,58,237,.3);background:rgba(124,58,237,.1);">PARTNER</span></div><div class="murb-name">Partner Lyi</div><div class="murb-price" style="color:var(--v2);">Rp 25.000</div><div class="murb-note">Per bulan</div><a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:14px;display:block;padding:10px;background:linear-gradient(135deg,var(--v),#4f46e5);" target="_blank">Order →</a></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MURBUILD PRIME CODE ARCHITECTURE -->
+<div class="wrap" id="murbuild-prime">
+  <div class="s-hd reveal">
+    <div class="s-pill" style="background:rgba(0,255,163,.055);border:1px solid rgba(0,255,163,.13);color:var(--g);"><span class="sp-dot" style="background:var(--g);box-shadow:0 0 7px var(--g);"></span>Prime Code</div>
+    <h2 class="s-title">Murbuild Prime Code Architecture ✨</h2>
+    <p class="s-desc">Role eksklusif dengan akses bot, base, & tutor lengkap. DP minimal 60%.</p>
+    <div class="gbar" style="background:linear-gradient(90deg,var(--g),transparent);"></div>
+  </div>
+
+  <!-- PRICE ROW -->
+  <div class="pca-prices reveal">
+    <div class="pca-chip glow-c"><div class="pca-role">🔧 Member</div><div class="pca-price">Rp 10.000</div></div>
+    <div class="pca-chip glow-c"><div class="pca-role">⚒ Reseller</div><div class="pca-price">Rp 20.000</div></div>
+    <div class="pca-chip glow-c"><div class="pca-role">📇 Admin</div><div class="pca-price">Rp 30.000</div></div>
+    <div class="pca-chip glow-v"><div class="pca-role">🔋⚜ Owner</div><div class="pca-price" style="color:var(--v2);">Rp 35.000</div></div>
+    <div class="pca-chip glow-v"><div class="pca-role">⚜ Owner+</div><div class="pca-price" style="color:var(--v2);">Rp 40.000</div></div>
+    <div class="pca-chip glow-v"><div class="pca-role">❕♻ TK</div><div class="pca-price" style="color:var(--v2);">Rp 50.000</div></div>
+    <div class="pca-chip glow-v"><div class="pca-role">👨‍💼 Staff</div><div class="pca-price" style="color:var(--v2);">Rp 65.000</div></div>
+    <div class="pca-chip glow-v" style="border-color:rgba(0,229,255,.35);background:linear-gradient(135deg,rgba(0,229,255,.1),rgba(0,229,255,.04));"><div class="pca-role" style="color:var(--c);">🌐 Developer</div><div class="pca-price" style="color:var(--c);">Rp 85.000</div></div>
+  </div>
+
+  <!-- BENEFIT CARDS -->
+  <div class="pca-grid reveal">
+
+    <!-- MEMBER -->
+    <div class="pca-card glow-c">
+      <div class="pca-head"><span class="pca-icon">🔧</span><div><div class="pca-rname">Member</div><div class="pca-rprice">Rp 10.000</div></div></div>
+      <ul class="pca-list">
+        <li>3 Akses Bot Murbuild</li>
+        <li>5 Base Rombakan</li>
+        <li>Full Tutor Rename SC</li>
+        <li>Tutor Ganti Baileys</li>
+        <li>Tutor Ganti Warna</li>
+        <li>Dan Tutor Lainnya</li>
+      </ul>
+      <a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:16px;display:block;padding:10px;" target="_blank">Order →</a>
+    </div>
+
+    <!-- RESELLER -->
+    <div class="pca-card glow-c">
+      <div class="pca-head"><span class="pca-icon">⚒</span><div><div class="pca-rname">Reseller</div><div class="pca-rprice">Rp 20.000</div></div></div>
+      <ul class="pca-list">
+        <li>5 Akses Bot Murbuild</li>
+        <li>20 Base Rombakan</li>
+        <li>Full Tutor Rename SC</li>
+        <li>Tutor Ganti Baileys & Warna</li>
+        <li>Dan Tutor Lainnya</li>
+        <li>Bisa Open Member</li>
+        <li>3 SC MD / SC Bug via WA/Tele</li>
+      </ul>
+      <a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:16px;display:block;padding:10px;" target="_blank">Order →</a>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="pca-card glow-c">
+      <div class="pca-head"><span class="pca-icon">📇</span><div><div class="pca-rname">Admin</div><div class="pca-rprice">Rp 30.000</div></div></div>
+      <ul class="pca-list">
+        <li>5 Akses Bot Murbuild</li>
+        <li>2rb SC (Base Rombakan, Real Apps, MD, CPanel, dll)</li>
+        <li>Full Tutor Rename SC</li>
+        <li>Tutor Ganti Baileys & Warna</li>
+        <li>Dan Tutor Lainnya</li>
+        <li>Bisa Open Member, Reseller</li>
+      </ul>
+      <a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:16px;display:block;padding:10px;" target="_blank">Order →</a>
+    </div>
+
+    <!-- OWNER -->
+    <div class="pca-card glow-v">
+      <div class="pca-head"><span class="pca-icon">🔋⚜</span><div><div class="pca-rname">Owner</div><div class="pca-rprice" style="color:var(--v2);">Rp 35.000 – 40.000</div></div></div>
+      <ul class="pca-list">
+        <li>5 Akses Bot Murbuild</li>
+        <li>2rb SC (Base Rombakan, Real Apps, MD, CPanel, dll)</li>
+        <li>Full Tutor Rename SC</li>
+        <li>Tutor Ganti Baileys & Warna</li>
+        <li>Bisa Open Member, Reseller, Admin</li>
+        <li>Admin di GB Marga & GB Murbuild</li>
+        <li>Akses PT CPanel Legal</li>
+        <li>Admin di GB CPanel</li>
+      </ul>
+      <a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:16px;display:block;padding:10px;background:linear-gradient(135deg,var(--v),#4f46e5);" target="_blank">Order →</a>
+    </div>
+
+    <!-- TK -->
+    <div class="pca-card glow-v">
+      <div class="pca-head"><span class="pca-icon">❕♻</span><div><div class="pca-rname">TK</div><div class="pca-rprice" style="color:var(--v2);">Rp 50.000</div></div></div>
+      <ul class="pca-list">
+        <li>5 Akses Bot Murbuild</li>
+        <li>2rb SC (lengkap)</li>
+        <li>Bisa Open Member s/d Owner</li>
+        <li>Admin di GB Marga, Murbuild, CPanel</li>
+        <li>Akses PT CPanel Legal</li>
+        <li>Tutor Fix & Base New</li>
+        <li>Admin di All Channel</li>
+        <li>Dapat Func New</li>
+      </ul>
+      <a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:16px;display:block;padding:10px;background:linear-gradient(135deg,var(--v),#4f46e5);" target="_blank">Order →</a>
+    </div>
+
+    <!-- DEVELOPER -->
+    <div class="pca-card" style="border-color:rgba(0,229,255,.18);background:linear-gradient(135deg,rgba(0,229,255,.06),rgba(0,229,255,.02));">
+      <div class="pca-head"><span class="pca-icon">🌐🎱</span><div><div class="pca-rname" style="color:var(--c);">Developer</div><div class="pca-rprice" style="color:var(--c);">Rp 85.000</div></div></div>
+      <ul class="pca-list">
+        <li>5 Akses Bot Murbuild</li>
+        <li>2rb SC (lengkap)</li>
+        <li>Bisa Open Member s/d Admin</li>
+        <li>Admin di GB Marga, Murbuild, CPanel</li>
+        <li>Akses PT CPanel Legal</li>
+        <li>Tutor Fix & Base New</li>
+        <li>Admin di All Channel</li>
+        <li>Dapat Func New</li>
+        <li>Role Tertinggi di GB PT Panel Legal</li>
+        <li>Admin di CH WA 1,2K Member</li>
+        <li>Dapat Kasih Sayang dari Member 🗿</li>
+      </ul>
+      <a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:16px;display:block;padding:10px;" target="_blank">Order →</a>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- RODX TEAM -->
+<div class="wrap" id="rodx">
+  <div class="s-hd reveal">
+    <div class="s-pill" style="background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.16);color:var(--v2);"><span class="sp-dot" style="background:var(--v2);box-shadow:0 0 7px var(--v2);"></span>Team RODx</div>
+    <h2 class="s-title">Harga & Benefit Team RODx</h2>
+    <p class="s-desc">Role member & reseller eksklusif dalam ekosistem RODx × Nearly. Wajib punya Telegram.</p>
+    <div class="gbar" style="background:linear-gradient(90deg,var(--v2),transparent);"></div>
+  </div>
+
+  <!-- APK ONLY MEMBER HARGA -->
+  <div style="margin-bottom:40px;">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c);margin-bottom:16px;">📱 Harga Only APK</div>
+    <div class="pca-prices reveal" style="margin-bottom:0;">
+      <div class="pca-chip glow-c"><div class="pca-role">Per Hari</div><div class="pca-price">Rp 1.000</div></div>
+      <div class="pca-chip glow-c"><div class="pca-role">1 Bulan</div><div class="pca-price">Rp 20.000</div></div>
+      <div class="pca-chip glow-c"><div class="pca-role">Permanent</div><div class="pca-price">Rp 40.000</div></div>
+    </div>
+    <p style="font-size:12px;color:var(--sub);margin-top:12px;">* Role di atas adalah Member. Untuk akses role di atasnya wajib memiliki Telegram.</p>
+  </div>
+
+  <div class="pca-grid reveal">
+
+    <!-- FULL UP -->
+    <div class="pca-card glow-v">
+      <div class="pca-head"><span class="pca-icon">⚡</span><div><div class="pca-rname">Full Up</div><div class="pca-rprice" style="color:var(--v2);">Rp 20.000</div></div></div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--sub);margin-bottom:8px;">SC + APK</div>
+      <ul class="pca-list">
+        <li>Akses Addtoken 1 kali</li>
+        <li>Akses Membuat Akun APK 1 kali</li>
+      </ul>
+      <a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:16px;display:block;padding:10px;background:linear-gradient(135deg,var(--v),#4f46e5);" target="_blank">Order →</a>
+    </div>
+
+    <!-- RESELLER RODx -->
+    <div class="pca-card glow-v">
+      <div class="pca-head"><span class="pca-icon">👑</span><div><div class="pca-rname">Reseller RODx</div><div class="pca-rprice" style="color:var(--v2);">Rp 35.000</div></div></div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--sub);margin-bottom:8px;">SC + APK</div>
+      <ul class="pca-list">
+        <li>Bisa Jual SC + APK Role Full Up</li>
+        <li>Buyer wajib punya Telegram</li>
+      </ul>
+      <a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:16px;display:block;padding:10px;background:linear-gradient(135deg,var(--v),#4f46e5);" target="_blank">Order →</a>
+    </div>
+
+    <!-- PT -->
+    <div class="pca-card glow-v">
+      <div class="pca-head"><span class="pca-icon">🔰</span><div><div class="pca-rname">PT</div><div class="pca-rprice" style="color:var(--v2);">Rp 70.000</div></div></div>
+      <ul class="pca-list">
+        <li>Dapat Function selagi ada yang new</li>
+        <li>SC APK lainnya</li>
+        <li>Dapat Case RODSx</li>
+        <li>Pengalaman dari owner / member lainnya</li>
+        <li>Bisa Jual Reseller</li>
+      </ul>
+      <a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:16px;display:block;padding:10px;background:linear-gradient(135deg,var(--v),#4f46e5);" target="_blank">Order →</a>
+    </div>
+
+    <!-- TK RODx -->
+    <div class="pca-card glow-v">
+      <div class="pca-head"><span class="pca-icon">🎖️</span><div><div class="pca-rname">TK (Akses Staff)</div><div class="pca-rprice" style="color:var(--v2);">Rp 90.000</div></div></div>
+      <ul class="pca-list">
+        <li>Hak pembuatan akun buyer Role Member/Hari</li>
+        <li>Bisa Jual PT RODx</li>
+        <li>Bebas share konten dari owner di GB PT</li>
+      </ul>
+      <a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:16px;display:block;padding:10px;background:linear-gradient(135deg,var(--v),#4f46e5);" target="_blank">Order →</a>
+    </div>
+
+    <!-- OWNER RODx -->
+    <div class="pca-card" style="border-color:rgba(0,229,255,.2);background:linear-gradient(135deg,rgba(0,229,255,.07),rgba(0,229,255,.02));">
+      <div class="pca-head"><span class="pca-icon">👑</span><div><div class="pca-rname" style="color:var(--c);">Owner</div><div class="pca-rprice" style="color:var(--c);">Rp 150.000</div></div></div>
+      <div style="font-size:10px;font-weight:700;color:var(--sub);margin-bottom:2px;font-style:italic;">Role Tertinggi Saat Ini</div>
+      <ul class="pca-list">
+        <li>Jualan Tangan Kanan RODSx</li>
+        <li>Bisa Acc Transaksi</li>
+        <li>Bisa Create Akun di dalam APK ✨</li>
+        <li>Tag Label OWNER</li>
+      </ul>
+      <a href="https://t.me/myselfiyi" class="obtn" style="width:100%;text-align:center;margin-top:16px;display:block;padding:10px;" target="_blank">Order →</a>
+    </div>
+
+  </div>
+
+  <!-- KETENTUAN -->
+  <div class="reveal" style="margin-top:28px;background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.1);border-radius:14px;padding:20px 24px;">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--c);margin-bottom:10px;">⚜ Ketentuan</div>
+    <p style="font-size:13px;color:var(--sub);line-height:1.8;">DP minimal <strong style="color:var(--text);">60%</strong> dari harga asal, batas pelunasan <strong style="color:var(--text);">2 minggu</strong>. Jika ada seller yang menjual di bawah harga standar wajib diganti. Jika terus menjual di bawah harga standarisasi, Owner berhak ban user tersebut.</p>
+  </div>
+</div>
+
+<div class="divider" style="margin-top:60px;"></div>
+
+<!-- PREMIUM -->
+<div class="wrap" id="premium">
+  <div class="s-hd reveal">
+    <div class="s-pill" style="background:rgba(0,229,255,.055);border:1px solid rgba(0,229,255,.13);color:var(--c);"><span class="sp-dot" style="background:var(--c);box-shadow:0 0 7px var(--c);"></span>Eksklusif</div>
+    <h2 class="s-title">Layanan Premium</h2>
+    <p class="s-desc">Untuk kamu yang mau layanan terbaik dengan prioritas penuh.</p>
+    <div class="gbar"></div>
+  </div>
+  <div class="reveal prem-box">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,255,.09);border:1px solid rgba(0,229,255,.2);border-radius:100px;padding:6px 16px;font-size:11px;font-weight:800;color:var(--c);letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;">⚡ NEARLY PREMIUM</div>
+    <h2 style="font-weight:900;font-size:clamp(22px,3.5vw,40px);letter-spacing:-1.2px;margin-bottom:12px;">Akses <span style="background:linear-gradient(135deg,var(--c),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Premium</span> Penuh</h2>
+    <p style="color:var(--sub);font-size:15px;margin-bottom:32px;max-width:430px;margin-left:auto;margin-right:auto;line-height:1.75;">Dapatkan semua layanan dengan prioritas antrian, support eksklusif, dan harga terbaik.</p>
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:32px;">
+      <div class="prem-chip glow-c"><div class="prem-val">All</div><div class="prem-lbl">Akses Produk</div></div>
+      <div class="prem-chip glow-c"><div class="prem-val">⚡</div><div class="prem-lbl">Priority Queue</div></div>
+      <div class="prem-chip glow-c"><div class="prem-val">24/7</div><div class="prem-lbl">Premium Support</div></div>
+    </div>
+    <a href="https://t.me/myselfiyi" class="cta-a glow-c" style="display:inline-block;padding:14px 40px;">💬 Info Premium →</a>
+  </div>
+</div>
+
+<div class="divider" style="margin-top:60px;"></div>
+
+<!-- KONTAK -->
+<div class="wrap" id="kontak" style="padding-top:60px;">
+  <div class="cbox reveal">
+    <h2>Mau Order? Gas! 🚀</h2>
+    <p>Hubungi kami sekarang — respon cepat, proses mudah, langsung jadi!</p>
+    <div class="ccards">
+      <a href="https://t.me/myselfiyi" class="ccard glow-c" target="_blank">
+        <span class="cci"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2196f3"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.88 13.67l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.834.943z"/></svg></span>
+        <div><div class="ccl">Telegram Admin</div><div class="ccv">@myselfiyi</div></div>
+      </a>
+      <a href="https://t.me/myselflyiii" class="ccard glow-c" target="_blank">
+        <span class="cci"><svg width="22" height="22" viewBox="0 0 24 24" fill="#2196f3"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.88 13.67l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.834.943z"/></svg></span>
+        <div><div class="ccl">Channel Testimoni</div><div class="ccv">@myselflyiii</div></div>
+      </a>
+    </div>
+    <div class="pay-lbl">Metode Pembayaran</div>
+    <div class="pay-row">
+      <div class="pay-chip glow-c" style="background:linear-gradient(135deg,rgba(0,229,255,.09),rgba(0,153,187,.055));border-color:rgba(0,229,255,.2);color:var(--c);font-size:15px;padding:13px 40px;">⚡ QRIS — All Payment</div>
+    </div>
+    <p style="color:var(--sub2);font-size:12px;margin-top:14px;line-height:1.9;">GoPay &nbsp;·&nbsp; OVO &nbsp;·&nbsp; Dana &nbsp;·&nbsp; ShopeePay &nbsp;·&nbsp; LinkAja<br>BCA &nbsp;·&nbsp; Mandiri &nbsp;·&nbsp; BNI &nbsp;·&nbsp; BRI &nbsp;·&nbsp; dan semua bank & e-wallet</p>
+  </div>
+</div>
+
+<footer>© 2025 <b>NearlyStore</b> · Trusted Digital Services</footer>
+
+<!-- WA FLOAT -->
+<div id="wa-float">
+  <div id="wa-popup">
+    <div class="pop-title">Hubungi Kami ✈️</div>
+    <a href="https://t.me/myselfiyi" target="_blank" class="wa-item glow-c">
+      <div class="wa-ico" style="background:linear-gradient(135deg,#1565c0,#1e88e5);display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.88 13.67l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.834.943z"/></svg>
+      </div>
+      <div><div class="wa-n">Chat Admin</div><div class="wa-s">@myselfiyi · respon cepat!</div></div>
+    </a>
+    <a href="https://t.me/myselflyiii" target="_blank" class="wa-item glow-c">
+      <div class="wa-ico" style="background:linear-gradient(135deg,#0a3d6b,#1565c0);display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.88 13.67l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.834.943z"/></svg>
+      </div>
+      <div><div class="wa-n">Channel Testimoni</div><div class="wa-s">@myselflyiii · lihat review</div></div>
+    </a>
+  </div>
+  <button class="wa-btn" onclick="toggleWA()" style="background:linear-gradient(135deg,#2196f3,#0d47a1);box-shadow:0 4px 20px rgba(33,150,243,.42);">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.88 13.67l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.834.943z"/></svg>
+  </button>
+</div>
+
+<script>
+/* === BUBBLES === */
+(function(){
+  const w=document.getElementById('bubblesWrap');
+  const sz=[28,44,60,80,110,145,190];
+  for(let i=0;i<20;i++){
+    const b=document.createElement('div');
+    b.className='bubble';
+    const s=sz[Math.floor(Math.random()*sz.length)];
+    b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:-${s}px;animation-duration:${9+Math.random()*18}s;animation-delay:${Math.random()*14}s;`;
+    w.appendChild(b);
+  }
+})();
+
+/* === GLOW + RIPPLE ON CLICK === */
+document.addEventListener('click',function(e){
+  const el=e.target.closest('.glow-c,.glow-v,.card,.ben-card,.ccard,.rs-chip,.prem-chip,.pay-chip,.wa-item');
+  if(!el) return;
+  const cls=el.classList.contains('glow-v')||el.classList.contains('ben-card')||el.classList.contains('rs-chip')?'lit-v':'lit';
+  const existLit=el.classList.contains('lit')||el.classList.contains('lit-v');
+
+  /* add glow class */
+  if(el.classList.contains('glow-c')||el.classList.contains('card')||el.classList.contains('ccard')||el.classList.contains('prem-chip')||el.classList.contains('wa-item')||el.classList.contains('pay-chip')){
+    el.classList.remove('lit');
+    void el.offsetWidth;
+    el.classList.add('lit');
+    el.style.borderColor='rgba(0,229,255,.45)';
+    el.style.boxShadow='0 0 26px rgba(0,229,255,.18),0 0 54px rgba(0,229,255,.08)';
+    el.style.animation='glC .45s ease';
+    setTimeout(()=>{el.classList.remove('lit');el.style.borderColor='';el.style.boxShadow='';el.style.animation='';},550);
+  } else {
+    el.classList.remove('lit-v');
+    void el.offsetWidth;
+    el.classList.add('lit-v');
+    el.style.borderColor='rgba(124,58,237,.48)';
+    el.style.boxShadow='0 0 26px rgba(124,58,237,.22),0 0 54px rgba(124,58,237,.09)';
+    el.style.animation='glV .45s ease';
+    setTimeout(()=>{el.classList.remove('lit-v');el.style.borderColor='';el.style.boxShadow='';el.style.animation='';},550);
+  }
+
+
+});
+
+/* === TAB FILTER === */
+function filterTab(btn,cat){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  const cards=document.querySelectorAll('#produkGrid .card');
+  let vis=0;
+  cards.forEach(c=>{
+    const show=cat==='all'||c.dataset.cat===cat;
+    c.style.display=show?'':'none';
+    if(show) vis++;
+  });
+  /* no-result message */
+  let noRes=document.getElementById('noResultMsg');
+  if(vis===0){
+    if(!noRes){
+      noRes=document.createElement('div');
+      noRes.id='noResultMsg';
+      noRes.className='empty-n';
+      noRes.style.gridColumn='1/-1';
+      noRes.innerHTML='<div style="font-size:36px;margin-bottom:12px;">🔍</div><div style="font-weight:700;font-size:16px;color:var(--text);margin-bottom:6px;">Tidak ada produk di kategori ini</div><p>Coba pilih kategori lain atau hubungi admin.</p>';
+      document.getElementById('produkGrid').appendChild(noRes);
+    } else { noRes.style.display=''; }
+  } else {
+    if(noRes) noRes.style.display='none';
+  }
+}
+
+/* === SCROLL REVEAL === */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*55);io.unobserve(e.target);}});
+},{threshold:.07});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* === WA POPUP === */
+function toggleWA(){
+  const p=document.getElementById('wa-popup');
+  p.style.display=p.style.display==='block'?'none':'block';
+}
+document.addEventListener('click',e=>{
+  if(!document.getElementById('wa-float').contains(e.target)) document.getElementById('wa-popup').style.display='none';
+});
+</script>
+</body>
+</html>
